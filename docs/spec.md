@@ -92,7 +92,7 @@ accountable/
 | Frontend | Pipeline drag & drop | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` |
 | Frontend | Icons | `lucide-react` |
 | Frontend | Fonts (offline bundled) | `@fontsource/instrument-sans`, `@fontsource/instrument-serif`, `@fontsource/jetbrains-mono` |
-| Frontend | Styling | Tailwind CSS v4 (with brand theme tokens) or CSS modules + tokens |
+| Frontend | Styling | Tailwind CSS v4 (`tailwindcss` + `@tailwindcss/vite`) with `@theme` brand tokens |
 | Frontend | Testing | `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` |
 | E2E | Browser automation | `@playwright/test` (`channel: 'chrome'`) |
 
@@ -468,8 +468,8 @@ The following issues were found while reconciling `docs/intent.md`, `docs/TECH_S
     - *Spec resolution*: Use an `app_meta` table row (`key='initialized'`) written during seeding so auto-seed runs only once for a brand-new database. `npm run seed` explicitly resets and re-seeds.
 
 11. **6 Pipeline columns horizontal fit on smaller laptops**:
-    - *Issue*: At `1280px` width minus a `228px` sidebar (`~1000px` left), 6 columns average `~155px` each, which is tight for deal names, `$XX,XXX`, and dates.
-    - *Spec resolution*: Give each column a comfortable `min-width: 248px` inside a horizontal scroll container on narrower laptops (while all 6 fit simultaneously on wide screens, or collapse sidebar margin slightly on Pipeline). Consider offering a slim/compact sidebar toggle if needed during implementation.
+    - *Issue*: At `1280px` width, 6 columns side-by-side need comfortable room for deal names, `$XX,XXX`, and dates without cramping.
+    - *Spec resolution*: Use a floating top pill navigation bar (no left sidebar) so the full container width is available for all 6 recessed Pipeline tracks (`min-width: 218px` inside a horizontal scroll container below `1280px`, fitting side-by-side at `1440px`).
 
 12. **Website URL safety & nullable `close_date`**:
     - *Issue*: `intent.md` doesn't specify whether `close_date` is required or how malformed website URLs (e.g., `acme.com` without `https://`, or invalid schemes) should behave.

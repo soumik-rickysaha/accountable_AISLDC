@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-page: #F0F4F5;
+  --color-surface: #FFFFFF;
+  --color-track: #E6EEF0;
+
+  /* Ink */
+  --color-midnight: #073B4C;
+  --color-sea-mist: #CDD8DB;
+  --color-ink-muted: #436673;
+
+  /* Brand accents */
+  --color-sea-green: #06D6A0;
+  --color-sea-green-soft: #DCF9F0;
+  --color-sea-green-text: #046C52;
+
+  --color-marigold: #FFC145;
+  --color-marigold-soft: #FFF3D4;
+  --color-marigold-text: #8A5A00;
+
+  --color-coral: #F78C6B;
+  --color-coral-soft: #FDE9E2;
+  --color-coral-text: #A63D1F;
+
+  --color-cerulean: #118AB2;
+  --color-cerulean-soft: #E0F1F7;
+  --color-cerulean-text: #0C6583;
+
+  --color-raspberry: #EF476F;
+  --color-raspberry-soft: #FCE6EC;
+  --color-raspberry-text: #B8294B;
+
+  --color-slate-stage: #5C7B87;
+  --color-slate-soft: #E4ECEF;
+
+  /* Fonts */
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Shadows */
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --shadow-card: 0 3px 14px rgba(7, 59, 76, 0.055);
+  --shadow-sm: 0 2px 10px rgba(7, 59, 76, 0.045);
+  --shadow-hover: 0 6px 18px rgba(7, 59, 76, 0.09);
+  --shadow-drag: 0 14px 32px rgba(7, 59, 76, 0.18);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-page);
+    color: var(--color-midnight);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cerulean);
+    outline-offset: 2px;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
