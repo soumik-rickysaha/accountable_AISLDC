@@ -1,1 +1,3 @@
-The project has not yet started.
+- Moved `docs/BRAND.md` into the `brand` project skill at `.agents/skills/brand/SKILL.md`, deleted `docs/BRAND.md`, and removed its line from `AGENTS.md`.
+- Installed Anthropic's `frontend-design` skill locally in `.agents/skills/frontend-design/` (recorded in `skills-lock.json`).
+- Pointed the `origin` git remote (fetch and push) to `https://github.com/soumik-rickysaha/accountable_AISLDC.git`.
