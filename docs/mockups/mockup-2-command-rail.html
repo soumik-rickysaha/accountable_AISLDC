@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountable — Mockup 2: Top Pill Executive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F0F4F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6EEF0;
+      --ink: #073B4C;
+      --ink-dark-bg: #CDD8DB;
+      --ink-muted: #436673;
+      --sea-green: #06D6A0;
+      --sea-green-soft: #E1FAF3;
+      --sea-green-text: #046C52;
+      --marigold: #FFC145;
+      --marigold-soft: #FFF5DC;
+      --marigold-text: #8A5A00;
+      --coral: #F78C6B;
+      --coral-soft: #FDECE6;
+      --coral-text: #A63D1F;
+      --cerulean: #118AB2;
+      --cerulean-soft: #E3F3F8;
+      --cerulean-text: #0C6583;
+      --raspberry: #EF476F;
+      --raspberry-soft: #FDE8EE;
+      --raspberry-text: #B8294B;
+      --slate: #5C7B87;
+      --slate-soft: #E9EFF1;
+      --shadow-card: 0 3px 14px rgba(7, 59, 76, 0.055);
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Floating Top Navigation Pill — zero top-edge divider */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .logo-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .pill-nav {
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      border-radius: 999px;
+      padding: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-nav button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .pill-nav button:hover { color: var(--ink); background: var(--bg-page); }
+    .pill-nav button.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .top-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-card);
+    }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: var(--sea-green);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 22px; }
+    .view.active { display: flex; }
+
+    /* Editorial Greeting */
+    .editorial-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 2px 0;
+    }
+    .editorial-kicker {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+    .editorial-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .editorial-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Executive Hero Grid: Midnight Feature + 3 Light Tiles */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr repeat(3, 1fr);
+      gap: 16px;
+    }
+    .hero-dark {
+      background: var(--ink);
+      color: var(--ink-dark-bg);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .hd-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-dark-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hd-dot {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sea-green);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hd-val {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .hd-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-dark-bg);
+    }
+    .hd-exp {
+      font-family: var(--font-mono);
+      color: var(--sea-green);
+      font-weight: 600;
+    }
+
+    .stat-tile {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .st-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .st-val {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+    .st-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-sea { background: var(--sea-green-soft); color: var(--sea-green-text); }
+    .pill-marigold { background: var(--marigold-soft); color: var(--marigold-text); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral-text); }
+    .pill-cerulean { background: var(--cerulean-soft); color: var(--cerulean-text); }
+    .pill-raspberry { background: var(--raspberry); color: #FFFFFF; }
+    .pill-raspberry-soft { background: var(--raspberry-soft); color: var(--raspberry-text); }
+    .pill-slate { background: var(--slate-soft); color: var(--ink); }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 26px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+    .card-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Centered Visual Stage Funnel */
+    .stage-funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+    .sf-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 130px;
+      align-items: center;
+      gap: 18px;
+    }
+    .sf-name { font-size: 13.5px; font-weight: 700; text-align: right; }
+    .sf-cnt { font-size: 11.5px; color: var(--ink-muted); text-align: right; }
+    .sf-center { display: flex; justify-content: center; }
+    .sf-bar {
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sf-pct {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Two-column Charts */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+    .chart-box { width: 100%; height: 220px; }
+    .chart-box svg { width: 100%; height: 100%; display: block; }
+
+    /* Bottom Dual Panel */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .fu-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      margin-bottom: 8px;
+    }
+    .fu-row.overdue { background: var(--raspberry-soft); }
+    .fu-row.done { opacity: 0.45; text-decoration: line-through; }
+    .fu-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 0;
+      background: #FFFFFF;
+      box-shadow: inset 0 0 0 1.5px rgba(7, 59, 76, 0.28);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .fu-btn.checked { background: var(--sea-green); box-shadow: none; }
+    .fu-text { flex: 1; min-width: 0; }
+    .fu-title { font-size: 13px; font-weight: 600; }
+    .fu-sub { font-size: 11.5px; color: var(--ink-muted); }
+    .fu-date { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; }
+
+    .act-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      margin-bottom: 8px;
+    }
+    .act-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Pipeline View — Full-width 6 columns fit comfortably */
+    .board-banner {
+      background: var(--ink);
+      color: var(--ink-dark-bg);
+      border-radius: var(--radius-xl);
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bb-group { display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; }
+    .bb-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-dark-bg); }
+    .bb-val { font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: #FFFFFF; margin-top: 2px; }
+    .bb-val.accent { color: var(--sea-green); }
+
+    .board-wide {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .pcol {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pcol-head {
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pcol-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pcol-title { font-size: 13px; font-weight: 700; }
+    .pcol-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.24);
+    }
+    .pcol-money {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .pcol-exp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.88;
+    }
+    .pcard {
+      background: var(--bg-surface);
+      border-radius: 15px;
+      box-shadow: var(--shadow-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pcard.late {
+      background: var(--raspberry-soft);
+    }
+    .pcard-name { font-size: 13px; font-weight: 700; line-height: 1.28; }
+    .pcard-org { font-size: 11.5px; color: var(--ink-muted); }
+    .pcard-val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+    .prob-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .pcard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .pcard.late .pcard-foot { color: var(--raspberry-text); font-weight: 600; }
+    .pcol-add {
+      appearance: none;
+      border: 0;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .pcol-add:hover { background: #FFFFFF; color: var(--ink); }
+
+    @media (max-width: 1240px) {
+      .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-row, .bottom-row { grid-template-columns: 1fr; }
+      .board-wide { grid-template-columns: repeat(6, minmax(220px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="7" cy="17" r="2.5" fill="#06D6A0" />
+            <circle cx="12" cy="12" r="2.5" fill="#FFC145" />
+            <circle cx="17" cy="7" r="2.5" fill="#F78C6B" />
+          </svg>
+        </div>
+        <span class="logo-name">Accountable</span>
+      </div>
+
+      <nav class="pill-nav" aria-label="Primary">
+        <button type="button" class="active" data-tab="dashboard">Dashboard</button>
+        <button type="button" data-tab="organizations">Organizations</button>
+        <button type="button" data-tab="contacts">Contacts</button>
+        <button type="button" data-tab="deals">Deals</button>
+        <button type="button" data-tab="pipeline">Pipeline</button>
+      </nav>
+
+      <div class="top-cta">
+        <span class="tag-pill">Mockup 2 · Top Pill</span>
+        <button type="button" class="btn-primary">+ Add deal</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="editorial-head">
+        <div>
+          <div class="editorial-kicker">Quiet clarity across every open deal</div>
+          <h1 class="editorial-title">Sales overview</h1>
+        </div>
+        <div class="editorial-meta">Dec 29, 2026 · USD whole dollars</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-dark">
+          <div class="hd-label">
+            <span>Open pipeline value</span>
+            <span class="hd-dot">14 deals</span>
+          </div>
+          <div class="hd-val">$426,000</div>
+          <div class="hd-foot">
+            <span>Expected revenue</span>
+            <span class="hd-exp">$195,500</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <div class="st-label">Won revenue (12 mo)</div>
+          <div class="st-val">$278,000</div>
+          <div class="st-foot">
+            <span>8 deals closed</span>
+            <span class="pill pill-sea">100% won</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <div class="st-label">Late open deals</div>
+          <div class="st-val">3</div>
+          <div class="st-foot">
+            <span>Close date before today</span>
+            <span class="pill pill-raspberry">Late</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <div class="st-label">Follow-ups due</div>
+          <div class="st-val" id="overdue-stat">3</div>
+          <div class="st-foot">
+            <span>Overdue right now</span>
+            <span class="pill pill-marigold">4 upcoming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Pipeline funnel</h2>
+            <p class="card-sub">Current value sitting in each stage from New through Won (Lost excluded: 3 deals, $81,500)</p>
+          </div>
+          <span class="pill pill-slate mono">Total: $704,000</span>
+        </div>
+        <div class="stage-funnel" id="funnel"></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Won revenue — last 12 months</h2>
+              <p class="card-sub">Monthly closed-won total in whole US dollars</p>
+            </div>
+            <span class="pill pill-cerulean">Line chart</span>
+          </div>
+          <div class="chart-box" id="rev-line"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Deals won — last 12 months</h2>
+              <p class="card-sub">Closed-won deal count by month</p>
+            </div>
+            <span class="pill pill-sea">Bar chart</span>
+          </div>
+          <div class="chart-box" id="won-bars"></div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Follow-ups</h2>
+              <p class="card-sub">Overdue and next 14 days</p>
+            </div>
+            <span class="pill pill-raspberry mono" id="overdue-pill">3 overdue</span>
+          </div>
+          <div id="fu-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Recent activity</h2>
+              <p class="card-sub">Manual entries and read-only stage changes</p>
+            </div>
+            <span class="pill pill-slate">Newest first</span>
+          </div>
+          <div id="act-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="view" id="view-pipeline">
+      <div class="board-banner">
+        <div class="bb-group">
+          <div>
+            <div class="bb-label">Open pipeline value</div>
+            <div class="bb-val">$426,000</div>
+          </div>
+          <div>
+            <div class="bb-label">Expected revenue</div>
+            <div class="bb-val accent">$195,500</div>
+          </div>
+          <div>
+            <div class="bb-label">Open deals</div>
+            <div class="bb-val">14</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pill pill-raspberry">3 late deals</span>
+          <span style="font-size:12px;color:var(--ink-dark-bg);">Header counts open deals only</span>
+        </div>
+      </div>
+
+      <div class="board-wide" id="board"></div>
+    </section>
+  </div>
+
+  <script>
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const REV = [0, 19000, 0, 41000, 33500, 0, 52000, 21000, 0, 44000, 29500, 38000];
+    const CNT = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1];
+    const usd = (n) => "$" + n.toLocaleString("en-US");
+
+    const FUNNEL = [
+      { stage: "New", count: 4, val: 64000, bg: "#118AB2", fg: "#FFFFFF", w: "46%" },
+      { stage: "Qualified", count: 4, val: 106000, bg: "#FFC145", fg: "#073B4C", w: "62%" },
+      { stage: "Proposal", count: 3, val: 122000, bg: "#F78C6B", fg: "#073B4C", w: "74%" },
+      { stage: "Negotiation", count: 3, val: 134000, bg: "#5C7B87", fg: "#FFFFFF", w: "84%" },
+      { stage: "Won", count: 8, val: 278000, bg: "#06D6A0", fg: "#073B4C", w: "100%" }
+    ];
+
+    document.getElementById("funnel").innerHTML = FUNNEL.map((f) => `
+      <div class="sf-row">
+        <div>
+          <div class="sf-name">${f.stage}</div>
+          <div class="sf-cnt mono">${f.count} deals</div>
+        </div>
+        <div class="sf-center">
+          <div class="sf-bar" style="width:${f.w};background:${f.bg};color:${f.fg};">${usd(f.val)}</div>
+        </div>
+        <div class="sf-pct">${Math.round((f.val / 704000) * 100)}% of total</div>
+      </div>`).join("");
+
+    // Line chart (no heavy gradient)
+    (() => {
+      const w = 620, h = 215, pL = 50, pR = 16, pT = 18, pB = 30;
+      const pw = w - pL - pR, ph = h - pT - pB, max = 60000;
+      const x = (i) => pL + (i / 11) * pw;
+      const y = (v) => pT + ph - (v / max) * ph;
+      let g = "";
+      [0, 15000, 30000, 45000, 60000].forEach((t) => {
+        const yy = y(t);
+        g += `<line x1="${pL}" y1="${yy}" x2="${w - pR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1"/>`;
+        g += `<text x="${pL - 8}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#436673">${t ? "$"+t/1000+"k" : "$0"}</text>`;
+      });
+      const pts = REV.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+      const dots = REV.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${v ? 4.5 : 3}" fill="${v ? "#118AB2" : "#CDD8DB"}" stroke="#fff" stroke-width="2"/>`).join("");
+      const lbls = MONTHS.map((m, i) => `<text x="${x(i)}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${m}</text>`).join("");
+      document.getElementById("rev-line").innerHTML = `<svg viewBox="0 0 ${w} ${h}"><g>${g}</g><polyline fill="none" stroke="#118AB2" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>${dots}${lbls}</svg>`;
+    })();
+
+    // Bar chart
+    (() => {
+      const w = 480, h = 215, pL = 32, pR = 12, pT = 18, pB = 30;
+      const pw = w - pL - pR, ph = h - pT - pB, slot = pw / 12, bw = slot * 0.58;
+      let g = "", b = "", l = "";
+      [0, 1, 2].forEach((t) => {
+        const yy = pT + ph - (t / 2) * ph;
+        g += `<line x1="${pL}" y1="${yy}" x2="${w - pR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1"/>`;
+        g += `<text x="${pL - 8}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#436673">${t}</text>`;
+      });
+      CNT.forEach((c, i) => {
+        const x = pL + i * slot + (slot - bw) / 2;
+        const bh = (c / 2) * ph;
+        b += c ? `<rect x="${x}" y="${pT + ph - bh}" width="${bw}" height="${bh}" rx="6" fill="#06D6A0"/>` : `<rect x="${x}" y="${pT + ph - 4}" width="${bw}" height="4" rx="2" fill="#E6EEF0"/>`;
+        l += `<text x="${x + bw/2}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${MONTHS[i]}</text>`;
+      });
+      document.getElementById("won-bars").innerHTML = `<svg viewBox="0 0 ${w} ${h}">${g}${b}${l}</svg>`;
+    })();
+
+    const FU = [
+      { id: 1, title: "Send revised pricing tier sheet", sub: "Enterprise Licensing Expansion · Overdue", date: "Dec 22", overdue: true },
+      { id: 2, title: "Call procurement lead on timeline", sub: "Solar Grid Telemetry · Overdue", date: "Dec 24", overdue: true },
+      { id: 3, title: "Confirm pilot group size", sub: "Hannah Cho · Overdue", date: "Dec 27", overdue: true },
+      { id: 4, title: "Review security questionnaire", sub: "Multi-Site Billing Upgrade · Upcoming", date: "Today", overdue: false },
+      { id: 5, title: "Email annual renewal summary", sub: "David Okafor · Upcoming", date: "Jan 02", overdue: false }
+    ];
+    document.getElementById("fu-list").innerHTML = FU.map((f) => `
+      <div class="fu-row ${f.overdue ? "overdue" : ""}" id="m2fu-${f.id}">
+        <button type="button" class="fu-btn" aria-label="Mark done" onclick="m2Done(${f.id}, ${f.overdue})"></button>
+        <div class="fu-text">
+          <div class="fu-title">${f.title}</div>
+          <div class="fu-sub">${f.sub}</div>
+        </div>
+        <span class="fu-date" style="color:${f.overdue ? "var(--raspberry-text)" : "var(--marigold-text)"}">${f.date}</span>
+      </div>`).join("");
+
+    window.m2Done = (id) => {
+      const el = document.getElementById("m2fu-" + id);
+      const b = el.querySelector(".fu-btn");
+      const done = el.classList.toggle("done");
+      b.classList.toggle("checked", done);
+      b.innerHTML = done ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#073B4C" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg>` : "";
+      const rem = document.querySelectorAll("#fu-list .fu-row.overdue:not(.done)").length;
+      document.getElementById("overdue-stat").textContent = rem;
+      document.getElementById("overdue-pill").textContent = rem + " overdue";
+    };
+
+    const ACT = [
+      { color: "#5C7B87", title: "Moved from Proposal to Negotiation", sub: "Enterprise Licensing Expansion · 2h ago · Read-only" },
+      { color: "#118AB2", title: "Call: Reviewed rollout dates with IT director", sub: "Multi-Site Billing Upgrade · 5h ago" },
+      { color: "#FFC145", title: "Email: Sent updated SOC 2 documentation", sub: "Treasury Reporting Platform · Yesterday" },
+      { color: "#06D6A0", title: "Note: Budget confirmed for Q1 hardware refresh", sub: "POS Hardware Refresh · Dec 27" },
+      { color: "#06D6A0", title: "Moved from Negotiation to Won", sub: "Dispatch Core License · Dec 14 · Read-only" }
+    ];
+    document.getElementById("act-list").innerHTML = ACT.map((a) => `
+      <div class="act-row">
+        <span class="act-dot" style="background:${a.color};"></span>
+        <div>
+          <div style="font-size:13px;font-weight:600;">${a.title}</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);">${a.sub}</div>
+        </div>
+      </div>`).join("");
+
+    const COLS = [
+      { stage: "New", bg: "#118AB2", fg: "#FFFFFF", open: true, count: 4, total: 64000, exp: 6400, deals: [
+        { name: "Fleet Sensor Rollout", org: "Northwind Freight", v: 18000, p: 10, d: "Feb 15" },
+        { name: "Annual Compliance Audit", org: "Meridian Health", v: 12500, p: 10, d: "Mar 01" },
+        { name: "POS Hardware Refresh", org: "Harborview Retail", v: 24000, p: 10, d: "Dec 18", late: true },
+        { name: "ERP Discovery Workshop", org: "Granite Builders", v: 9500, p: 10, d: "Jan 28" }
+      ]},
+      { stage: "Qualified", bg: "#FFC145", fg: "#073B4C", open: true, count: 4, total: 106000, exp: 26500, deals: [
+        { name: "Warehouse Automation Ph. 2", org: "Cobalt Logistics", v: 42000, p: 25, d: "Feb 20" },
+        { name: "Clinic Scheduling Suite", org: "Alder Medical", v: 19000, p: 25, d: "Jan 19" },
+        { name: "Solar Grid Telemetry", org: "Sunbelt Energy", v: 31000, p: 25, d: "Dec 10", late: true },
+        { name: "Campus Access Renewal", org: "Brookfield Academy", v: 14000, p: 25, d: "Mar 12" }
+      ]},
+      { stage: "Proposal", bg: "#F78C6B", fg: "#073B4C", open: true, count: 3, total: 122000, exp: 61000, deals: [
+        { name: "Treasury Reporting Platform", org: "Crestline FinTech", v: 58000, p: 50, d: "Jan 22" },
+        { name: "Hotel Booking Consolidation", org: "Bayview Hospitality", v: 28000, p: 50, d: "Dec 21", late: true },
+        { name: "Regional Supply Portal", org: "Redstone Mfg", v: 36000, p: 50, d: "Feb 05" }
+      ]},
+      { stage: "Negotiation", bg: "#5C7B87", fg: "#FFFFFF", open: true, count: 3, total: 134000, exp: 101600, deals: [
+        { name: "Enterprise Licensing", org: "Northwind Freight", v: 64000, p: 75, d: "Dec 29" },
+        { name: "Multi-Site Billing Upgrade", org: "Meridian Health", v: 48000, p: 75, d: "Jan 10" },
+        { name: "Ad Yield Analytics", org: "Signal Media", v: 22000, p: 80, d: "Jan 15" }
+      ]},
+      { stage: "Won", bg: "#06D6A0", fg: "#073B4C", open: false, count: 8, total: 278000, deals: [
+        { name: "Dispatch Core License", org: "Cobalt Logistics", v: 38000, p: 100, d: "Dec 14" },
+        { name: "Patient Intake Portal", org: "Alder Medical", v: 29500, p: 100, d: "Nov 18" },
+        { name: "Inventory Sync Rollout", org: "Redstone Mfg", v: 44000, p: 100, d: "Oct 09" },
+        { name: "Energy Meter Cloud", org: "Sunbelt Energy", v: 52000, p: 100, d: "Jul 15" }
+      ]},
+      { stage: "Lost", bg: "#EF476F", fg: "#FFFFFF", open: false, count: 3, total: 81500, deals: [
+        { name: "Legacy ERP Replacement", org: "Redstone Mfg", v: 54000, p: 0, d: "Nov 04" },
+        { name: "Campus Wi-Fi Audit", org: "Brookfield Academy", v: 15500, p: 0, d: "Sep 12" },
+        { name: "Regional Print Tracker", org: "Signal Media", v: 12000, p: 0, d: "Jun 20" }
+      ]}
+    ];
+
+    document.getElementById("board").innerHTML = COLS.map((c) => `
+      <div class="pcol">
+        <div class="pcol-head" style="background:${c.bg};color:${c.fg};">
+          <div class="pcol-top">
+            <span class="pcol-title">${c.stage}</span>
+            <span class="pcol-count">${c.count}</span>
+          </div>
+          <div class="pcol-money">${usd(c.total)}</div>
+          ${c.open ? `<div class="pcol-exp">Expected ${usd(c.exp)}</div>` : `<div class="pcol-exp">Closed total</div>`}
+        </div>
+        ${c.deals.map((d) => `
+          <article class="pcard ${d.late ? "late" : ""}">
+            <div class="pcard-name">${d.name}</div>
+            <div class="pcard-org">${d.org}</div>
+            <div class="pcard-val">${usd(d.v)}</div>
+            <div class="prob-track"><div class="prob-fill" style="width:${d.p}%;background:${d.late ? "#EF476F" : c.bg};"></div></div>
+            <div class="pcard-foot">
+              <span>${d.p}% · ${d.d}</span>
+              ${d.late ? `<span class="pill pill-raspberry" style="font-size:9.5px;padding:1px 6px;">Late</span>` : ""}
+            </div>
+          </article>`).join("")}
+        <button type="button" class="pcol-add">+ Add deal</button>
+      </div>`).join("");
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.tab;
+        if (t !== "dashboard" && t !== "pipeline") return;
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        document.getElementById("view-" + t).classList.add("active");
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

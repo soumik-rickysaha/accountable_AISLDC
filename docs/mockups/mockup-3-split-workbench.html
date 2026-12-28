@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountable — Mockup 3: Split Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F0F4F5;
+      --bg-surface: #FFFFFF;
+      --bg-track: #E6EEF0;
+      --ink: #073B4C;
+      --ink-muted: #436673;
+      --sea-green: #06D6A0;
+      --sea-green-soft: #DCF9F0;
+      --sea-green-text: #046C52;
+      --marigold: #FFC145;
+      --marigold-soft: #FFF3D4;
+      --marigold-text: #8A5A00;
+      --coral: #F78C6B;
+      --coral-soft: #FDE9E2;
+      --coral-text: #A63D1F;
+      --cerulean: #118AB2;
+      --cerulean-soft: #E0F1F7;
+      --cerulean-text: #0C6583;
+      --raspberry: #EF476F;
+      --raspberry-soft: #FCE6EC;
+      --raspberry-text: #B8294B;
+      --slate: #5C7B87;
+      --slate-soft: #E4ECEF;
+      --shadow-card: 0 2px 10px rgba(7, 59, 76, 0.045);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      min-height: 100vh;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    /* Compact Floating Icon Rail */
+    .rail {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: calc(100vh - 32px);
+      position: sticky;
+      top: 16px;
+    }
+    .rail-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+    .rail-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .rail-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      width: 48px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    .rail-btn:hover { background: var(--bg-page); color: var(--ink); }
+    .rail-btn.active { background: var(--sea-green-soft); color: var(--sea-green-text); }
+    .rail-btn svg { width: 18px; height: 18px; }
+    .rail-bottom {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-page);
+      padding: 6px 8px;
+      border-radius: 9px;
+    }
+
+    .main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; }
+
+    /* Header Strip */
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 2px 4px;
+    }
+    .head-title {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .head-tag {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--ink-muted);
+    }
+    .head-actions { display: flex; align-items: center; gap: 10px; }
+    .chip-meta {
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--sea-green); color: var(--ink); }
+    .btn-soft { background: var(--bg-surface); color: var(--ink); box-shadow: var(--shadow-card); }
+
+    /* Dashboard Split Grid: Analytics Left (8) + Action Rail Right (4) */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .left-col, .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--ink-muted); }
+
+    /* Unified KPI Bar (single white card, tonal inner tiles, zero borders) */
+    .kpi-strip {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ks-item {
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-page);
+    }
+    .ks-item.alert { background: var(--raspberry-soft); }
+    .ks-label { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .ks-val { font-family: var(--font-mono); font-size: 23px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
+    .ks-item.alert .ks-val { color: var(--raspberry-text); }
+    .ks-note { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Stepped Pipeline Flow Strip (New -> Won) */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .flow-step {
+      border-radius: 13px;
+      padding: 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fs-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .fs-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; }
+    .fs-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.55); overflow: hidden; }
+    .fs-bar-in { height: 100%; border-radius: 999px; }
+
+    /* Charts */
+    .charts-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .svg-box { width: 100%; height: 225px; }
+    .svg-box svg { width: 100%; height: 100%; display: block; }
+
+    /* Late Open Deals mini-table (fills workbench evenly, zero row borders) */
+    .mini-table { display: flex; flex-direction: column; gap: 7px; }
+    .mt-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) 110px 96px 86px 68px;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-page);
+      font-size: 12.5px;
+    }
+    .mt-row.head-row {
+      background: transparent;
+      padding: 2px 13px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .mt-row.late-row { background: var(--raspberry-soft); }
+    .mt-deal { font-weight: 700; color: var(--ink); }
+    .mt-org { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+
+    /* Pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-rasp { background: var(--raspberry); color: #FFFFFF; }
+    .pill-mari { background: var(--marigold-soft); color: var(--marigold-text); }
+    .pill-sea { background: var(--sea-green-soft); color: var(--sea-green-text); }
+    .pill-slate { background: var(--slate-soft); color: var(--ink); }
+
+    /* Right Action Rail */
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task {
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .task.overdue { background: var(--raspberry-soft); }
+    .task.done { opacity: 0.45; text-decoration: line-through; }
+    .task-chk {
+      appearance: none;
+      border: 0;
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      box-shadow: inset 0 0 0 1.5px rgba(7, 59, 76, 0.25);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .task-chk.on { background: var(--sea-green); box-shadow: none; }
+    .task-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+    .task-meta { display: flex; justify-content: space-between; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--ink-muted); }
+
+    .feed-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg-page);
+      margin-bottom: 7px;
+    }
+    .feed-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Pipeline Workbench — Recessed tracks + crisp floating white cards */
+    .pipe-top {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pipe-kpis { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .pk {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .pk-label { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .pk-val { font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: var(--ink); }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(210px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      align-items: start;
+    }
+    .track {
+      background: var(--bg-track);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .track-head {
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .th-row { display: flex; justify-content: space-between; align-items: center; }
+    .th-name { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .th-dot { width: 8px; height: 8px; border-radius: 999px; }
+    .th-cnt { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+    .th-sum { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; }
+
+    .wcard {
+      background: var(--bg-surface);
+      border-radius: 13px;
+      box-shadow: var(--shadow-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: grab;
+    }
+    .wcard.late { background: #FFF8FA; }
+    .wc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .wc-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .grip { color: #8BA0A8; flex-shrink: 0; font-size: 14px; line-height: 1; user-select: none; }
+    .wc-org { font-size: 11.5px; color: var(--ink-muted); }
+    .wc-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .wc-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; }
+    .wc-bar { height: 4px; border-radius: 999px; background: var(--bg-page); overflow: hidden; }
+    .wc-bar span { display: block; height: 100%; border-radius: 999px; }
+    .wc-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .wcard.late .wc-foot { color: var(--raspberry-text); font-weight: 600; }
+    .track-add {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .track-add:hover { background: rgba(255,255,255,0.65); color: var(--ink); }
+
+    @media (max-width: 1200px) {
+      .workbench { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-stack { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail" aria-label="Primary">
+      <div class="rail-top">
+        <div class="rail-logo" title="Accountable">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="12" width="4" height="8" rx="1.5" fill="#06D6A0" />
+            <rect x="10" y="7" width="4" height="13" rx="1.5" fill="#FFC145" />
+            <rect x="16" y="4" width="4" height="16" rx="1.5" fill="#F78C6B" />
+          </svg>
+        </div>
+        <nav class="rail-nav">
+          <button type="button" class="rail-btn active" data-v="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            Home
+          </button>
+          <button type="button" class="rail-btn" data-v="organizations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            Orgs
+          </button>
+          <button type="button" class="rail-btn" data-v="contacts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+            People
+          </button>
+          <button type="button" class="rail-btn" data-v="deals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Deals
+          </button>
+          <button type="button" class="rail-btn" data-v="pipeline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+            Board
+          </button>
+        </nav>
+      </div>
+      <div class="rail-bottom">USD</div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="head">
+          <div class="head-title">
+            Dashboard
+            <span class="head-tag">Daily workbench</span>
+          </div>
+          <div class="head-actions">
+            <span class="chip-meta">Mockup 3 · Split Workbench</span>
+            <button type="button" class="btn btn-soft" onclick="go('pipeline')">Open board</button>
+            <button type="button" class="btn btn-primary">+ Add deal</button>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <div class="left-col">
+            <div class="kpi-strip">
+              <div class="ks-item">
+                <span class="ks-label">Open pipeline</span>
+                <span class="ks-val">$426,000</span>
+                <span class="ks-note">14 active deals</span>
+              </div>
+              <div class="ks-item">
+                <span class="ks-label">Expected revenue</span>
+                <span class="ks-val">$195,500</span>
+                <span class="ks-note">Weighted open value</span>
+              </div>
+              <div class="ks-item">
+                <span class="ks-label">Won (12 mo)</span>
+                <span class="ks-val">$278,000</span>
+                <span class="ks-note">8 deals closed</span>
+              </div>
+              <div class="ks-item alert">
+                <span class="ks-label">Overdue tasks</span>
+                <span class="ks-val" id="m3-ov">3</span>
+                <span class="ks-note">3 late open deals</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <div>
+                  <h2 class="card-title">Pipeline flow (New through Won)</h2>
+                  <p class="card-sub">Current value per stage · Excludes Lost (3 deals, $81,500)</p>
+                </div>
+                <span class="pill pill-slate mono">$704,000</span>
+              </div>
+              <div class="flow-strip" id="flow-strip"></div>
+            </div>
+
+            <div class="charts-stack">
+              <div class="card">
+                <div class="card-title-row">
+                  <div>
+                    <h2 class="card-title">Won revenue (12 mo)</h2>
+                    <p class="card-sub">Monthly USD closed won</p>
+                  </div>
+                  <span class="pill pill-slate">Line</span>
+                </div>
+                <div class="svg-box" id="m3-line"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-title-row">
+                  <div>
+                    <h2 class="card-title">Deals won (12 mo)</h2>
+                    <p class="card-sub">Monthly count</p>
+                  </div>
+                  <span class="pill pill-sea">Bar</span>
+                </div>
+                <div class="svg-box" id="m3-bar"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <div>
+                  <h2 class="card-title">Needs attention — late open deals</h2>
+                  <p class="card-sub">Open deals with expected close date strictly before today</p>
+                </div>
+                <span class="pill pill-rasp mono">3 late · $83,000</span>
+              </div>
+              <div class="mini-table">
+                <div class="mt-row head-row">
+                  <span>Deal</span>
+                  <span>Stage</span>
+                  <span>Value</span>
+                  <span>Close date</span>
+                  <span style="text-align:right;">Prob</span>
+                </div>
+                <div class="mt-row late-row">
+                  <div><div class="mt-deal">Hotel Booking Consolidation</div><div class="mt-org">Bayview Hospitality</div></div>
+                  <div><span class="pill" style="background:var(--coral);color:var(--ink);">Proposal</span></div>
+                  <div class="mono" style="font-weight:600;">$28,000</div>
+                  <div class="mono" style="color:var(--raspberry-text);font-weight:600;">Dec 21</div>
+                  <div class="mono" style="text-align:right;font-weight:600;">50%</div>
+                </div>
+                <div class="mt-row late-row">
+                  <div><div class="mt-deal">Solar Grid Telemetry</div><div class="mt-org">Sunbelt Energy</div></div>
+                  <div><span class="pill" style="background:var(--marigold);color:var(--ink);">Qualified</span></div>
+                  <div class="mono" style="font-weight:600;">$31,000</div>
+                  <div class="mono" style="color:var(--raspberry-text);font-weight:600;">Dec 10</div>
+                  <div class="mono" style="text-align:right;font-weight:600;">25%</div>
+                </div>
+                <div class="mt-row late-row">
+                  <div><div class="mt-deal">POS Hardware Refresh</div><div class="mt-org">Harborview Retail</div></div>
+                  <div><span class="pill" style="background:var(--cerulean);color:#FFFFFF;">New</span></div>
+                  <div class="mono" style="font-weight:600;">$24,000</div>
+                  <div class="mono" style="color:var(--raspberry-text);font-weight:600;">Dec 18</div>
+                  <div class="mono" style="text-align:right;font-weight:600;">10%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <div class="card">
+              <div class="card-title-row">
+                <div>
+                  <h2 class="card-title">Follow-ups</h2>
+                  <p class="card-sub">Overdue and next 14 days</p>
+                </div>
+                <span class="pill pill-rasp mono" id="m3-pill">3 due</span>
+              </div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--raspberry-text);margin-bottom:6px;">Overdue</div>
+              <div class="task-list" id="m3-overdue"></div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--marigold-text);margin:14px 0 6px;">Upcoming (14 days)</div>
+              <div class="task-list" id="m3-upcoming"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <div>
+                  <h2 class="card-title">Recent activity</h2>
+                  <p class="card-sub">Includes read-only stage moves</p>
+                </div>
+              </div>
+              <div id="m3-feed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PIPELINE -->
+      <section class="view" id="view-pipeline">
+        <div class="head">
+          <div class="head-title">
+            Pipeline
+            <span class="head-tag">Six-stage board</span>
+          </div>
+          <div class="head-actions">
+            <span class="chip-meta">Mockup 3 · Split Workbench</span>
+            <button type="button" class="btn btn-soft" onclick="go('dashboard')">Dashboard</button>
+            <button type="button" class="btn btn-primary">+ Add deal</button>
+          </div>
+        </div>
+
+        <div class="pipe-top">
+          <div class="pipe-kpis">
+            <div class="pk"><span class="pk-label">Open value</span><span class="pk-val">$426,000</span></div>
+            <div class="pk"><span class="pk-label">Expected revenue</span><span class="pk-val" style="color:var(--sea-green-text);">$195,500</span></div>
+            <div class="pk"><span class="pk-label">Open deals</span><span class="pk-val">14</span></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="pill pill-rasp">3 late deals</span>
+            <span class="pill pill-slate">Open deals only</span>
+          </div>
+        </div>
+
+        <div class="tracks" id="m3-tracks"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const REV = [0, 19000, 0, 41000, 33500, 0, 52000, 21000, 0, 44000, 29500, 38000];
+    const CNT = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1];
+    const usd = (n) => "$" + n.toLocaleString("en-US");
+
+    const FLOW = [
+      { stage: "New", cnt: 4, val: 64000, soft: "#E0F1F7", solid: "#118AB2", pct: 23, ink: "#0C6583" },
+      { stage: "Qualified", cnt: 4, val: 106000, soft: "#FFF3D4", solid: "#FFC145", pct: 38, ink: "#8A5A00" },
+      { stage: "Proposal", cnt: 3, val: 122000, soft: "#FDE9E2", solid: "#F78C6B", pct: 44, ink: "#A63D1F" },
+      { stage: "Negotiation", cnt: 3, val: 134000, soft: "#E4ECEF", solid: "#5C7B87", pct: 48, ink: "#073B4C" },
+      { stage: "Won", cnt: 8, val: 278000, soft: "#DCF9F0", solid: "#06D6A0", pct: 100, ink: "#046C52" }
+    ];
+    document.getElementById("flow-strip").innerHTML = FLOW.map((f) => `
+      <div class="flow-step" style="background:${f.soft};">
+        <div class="fs-top" style="color:${f.ink};">
+          <span>${f.stage}</span>
+          <span class="mono">${f.cnt}</span>
+        </div>
+        <div class="fs-val">${usd(f.val)}</div>
+        <div class="fs-bar"><div class="fs-bar-in" style="width:${f.pct}%;background:${f.solid};"></div></div>
+      </div>`).join("");
+
+    // Line chart
+    (() => {
+      const w = 440, h = 205, pL = 46, pR = 12, pT = 16, pB = 28;
+      const pw = w - pL - pR, ph = h - pT - pB, max = 60000;
+      const x = (i) => pL + (i / 11) * pw;
+      const y = (v) => pT + ph - (v / max) * ph;
+      let g = "";
+      [0, 20000, 40000, 60000].forEach((t) => {
+        const yy = y(t);
+        g += `<line x1="${pL}" y1="${yy}" x2="${w - pR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1"/>`;
+        g += `<text x="${pL - 7}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${t ? "$"+t/1000+"k" : "$0"}</text>`;
+      });
+      const pts = REV.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+      const dots = REV.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${v ? 4 : 2.5}" fill="${v ? "#118AB2" : "#CDD8DB"}" stroke="#fff" stroke-width="1.8"/>`).join("");
+      const lbls = MONTHS.map((m, i) => `<text x="${x(i)}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#436673">${m}</text>`).join("");
+      document.getElementById("m3-line").innerHTML = `<svg viewBox="0 0 ${w} ${h}">${g}<polyline fill="none" stroke="#118AB2" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>${dots}${lbls}</svg>`;
+    })();
+
+    // Bar chart
+    (() => {
+      const w = 440, h = 205, pL = 28, pR = 10, pT = 16, pB = 28;
+      const pw = w - pL - pR, ph = h - pT - pB, slot = pw / 12, bw = slot * 0.56;
+      let g = "", b = "", l = "";
+      [0, 1, 2].forEach((t) => {
+        const yy = pT + ph - (t / 2) * ph;
+        g += `<line x1="${pL}" y1="${yy}" x2="${w - pR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1"/>`;
+        g += `<text x="${pL - 7}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${t}</text>`;
+      });
+      CNT.forEach((c, i) => {
+        const x = pL + i * slot + (slot - bw) / 2;
+        const bh = (c / 2) * ph;
+        b += c ? `<rect x="${x}" y="${pT + ph - bh}" width="${bw}" height="${bh}" rx="5" fill="#06D6A0"/>` : `<rect x="${x}" y="${pT + ph - 3}" width="${bw}" height="3" rx="1.5" fill="#E6EEF0"/>`;
+        l += `<text x="${x + bw/2}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#436673">${MONTHS[i]}</text>`;
+      });
+      document.getElementById("m3-bar").innerHTML = `<svg viewBox="0 0 ${w} ${h}">${g}${b}${l}</svg>`;
+    })();
+
+    const OV = [
+      { id: 1, title: "Send revised pricing tier sheet", target: "Enterprise Licensing", date: "Dec 22" },
+      { id: 2, title: "Call procurement lead on timeline", target: "Solar Grid Telemetry", date: "Dec 24" },
+      { id: 3, title: "Confirm pilot group size", target: "Hannah Cho", date: "Dec 27" }
+    ];
+    const UP = [
+      { id: 4, title: "Review security questionnaire", target: "Multi-Site Billing", date: "Today" },
+      { id: 5, title: "Email annual renewal summary", target: "David Okafor", date: "Jan 02" },
+      { id: 6, title: "Walk through API sandbox", target: "Treasury Platform", date: "Jan 05" },
+      { id: 7, title: "Check in after board meeting", target: "Elena Alvarez", date: "Jan 09" }
+    ];
+    const mk = (x, ov) => `
+      <div class="task ${ov ? "overdue" : ""}" id="t-${x.id}">
+        <button type="button" class="task-chk" aria-label="Mark done" onclick="m3Done(${x.id})"></button>
+        <div>
+          <div class="task-title">${x.title}</div>
+          <div class="task-meta"><span>${x.target}</span><span class="mono" style="font-weight:600;color:${ov ? "var(--raspberry-text)" : "var(--marigold-text)"}">${x.date}</span></div>
+        </div>
+      </div>`;
+    document.getElementById("m3-overdue").innerHTML = OV.map((x) => mk(x, true)).join("");
+    document.getElementById("m3-upcoming").innerHTML = UP.map((x) => mk(x, false)).join("");
+
+    window.m3Done = (id) => {
+      const el = document.getElementById("t-" + id);
+      const b = el.querySelector(".task-chk");
+      const done = el.classList.toggle("done");
+      b.classList.toggle("on", done);
+      b.innerHTML = done ? `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#073B4C" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg>` : "";
+      const rem = document.querySelectorAll("#m3-overdue .task:not(.done)").length;
+      document.getElementById("m3-ov").textContent = rem;
+      document.getElementById("m3-pill").textContent = rem + " due";
+    };
+
+    const FEED = [
+      { tag: "MOVE", bg: "#E4ECEF", fg: "#073B4C", text: "Proposal to Negotiation · Enterprise Licensing", time: "2h ago" },
+      { tag: "CALL", bg: "#E0F1F7", fg: "#0C6583", text: "Rollout dates with IT · Multi-Site Billing", time: "5h ago" },
+      { tag: "MAIL", bg: "#FFF3D4", fg: "#8A5A00", text: "Sent SOC 2 pack · Treasury Platform", time: "Yesterday" },
+      { tag: "NOTE", bg: "#DCF9F0", fg: "#046C52", text: "Q1 budget confirmed · POS Refresh", time: "Dec 27" },
+      { tag: "MOVE", bg: "#E4ECEF", fg: "#073B4C", text: "Negotiation to Won · Dispatch Core", time: "Dec 14" }
+    ];
+    document.getElementById("m3-feed").innerHTML = FEED.map((f) => `
+      <div class="feed-row">
+        <span class="feed-tag" style="background:${f.bg};color:${f.fg};">${f.tag}</span>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12px;font-weight:600;line-height:1.3;">${f.text}</div>
+          <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${f.time}</div>
+        </div>
+      </div>`).join("");
+
+    const COLS = [
+      { stage: "New", soft: "#E0F1F7", dot: "#118AB2", ink: "#0C6583", open: true, cnt: 4, tot: 64000, exp: 6400, deals: [
+        { name: "Fleet Sensor Rollout", org: "Northwind Freight", v: 18000, p: 10, d: "Feb 15" },
+        { name: "Annual Compliance Audit", org: "Meridian Health", v: 12500, p: 10, d: "Mar 01" },
+        { name: "POS Hardware Refresh", org: "Harborview Retail", v: 24000, p: 10, d: "Dec 18", late: true },
+        { name: "ERP Discovery Workshop", org: "Granite Builders", v: 9500, p: 10, d: "Jan 28" }
+      ]},
+      { stage: "Qualified", soft: "#FFF3D4", dot: "#FFC145", ink: "#8A5A00", open: true, cnt: 4, tot: 106000, exp: 26500, deals: [
+        { name: "Warehouse Automation Phase 2", org: "Cobalt Logistics", v: 42000, p: 25, d: "Feb 20" },
+        { name: "Clinic Scheduling Suite", org: "Alder Medical", v: 19000, p: 25, d: "Jan 19" },
+        { name: "Solar Grid Telemetry", org: "Sunbelt Energy", v: 31000, p: 25, d: "Dec 10", late: true },
+        { name: "Campus Access Renewal", org: "Brookfield Academy", v: 14000, p: 25, d: "Mar 12" }
+      ]},
+      { stage: "Proposal", soft: "#FDE9E2", dot: "#F78C6B", ink: "#A63D1F", open: true, cnt: 3, tot: 122000, exp: 61000, deals: [
+        { name: "Treasury Reporting Platform", org: "Crestline FinTech", v: 58000, p: 50, d: "Jan 22" },
+        { name: "Hotel Booking Consolidation", org: "Bayview Hospitality", v: 28000, p: 50, d: "Dec 21", late: true },
+        { name: "Regional Supply Portal", org: "Redstone Mfg", v: 36000, p: 50, d: "Feb 05" }
+      ]},
+      { stage: "Negotiation", soft: "#E4ECEF", dot: "#5C7B87", ink: "#073B4C", open: true, cnt: 3, tot: 134000, exp: 101600, deals: [
+        { name: "Enterprise Licensing", org: "Northwind Freight", v: 64000, p: 75, d: "Dec 29" },
+        { name: "Multi-Site Billing Upgrade", org: "Meridian Health", v: 48000, p: 75, d: "Jan 10" },
+        { name: "Ad Yield Analytics", org: "Signal Media", v: 22000, p: 80, d: "Jan 15" }
+      ]},
+      { stage: "Won", soft: "#DCF9F0", dot: "#06D6A0", ink: "#046C52", open: false, cnt: 8, tot: 278000, deals: [
+        { name: "Dispatch Core License", org: "Cobalt Logistics", v: 38000, p: 100, d: "Dec 14" },
+        { name: "Patient Intake Portal", org: "Alder Medical", v: 29500, p: 100, d: "Nov 18" },
+        { name: "Inventory Sync Rollout", org: "Redstone Mfg", v: 44000, p: 100, d: "Oct 09" },
+        { name: "Energy Meter Cloud", org: "Sunbelt Energy", v: 52000, p: 100, d: "Jul 15" }
+      ]},
+      { stage: "Lost", soft: "#FCE6EC", dot: "#EF476F", ink: "#B8294B", open: false, cnt: 3, tot: 81500, deals: [
+        { name: "Legacy ERP Replacement", org: "Redstone Mfg", v: 54000, p: 0, d: "Nov 04" },
+        { name: "Campus Wi-Fi Audit", org: "Brookfield Academy", v: 15500, p: 0, d: "Sep 12" },
+        { name: "Regional Print Tracker", org: "Signal Media", v: 12000, p: 0, d: "Jun 20" }
+      ]}
+    ];
+
+    document.getElementById("m3-tracks").innerHTML = COLS.map((c) => `
+      <div class="track">
+        <div class="track-head" style="background:${c.soft};">
+          <div class="th-row">
+            <span class="th-name" style="color:${c.ink};"><span class="th-dot" style="background:${c.dot};"></span>${c.stage}</span>
+            <span class="th-cnt">${c.cnt}</span>
+          </div>
+          <div class="th-sum">
+            <strong style="color:var(--ink);">${usd(c.tot)}</strong>
+            <span style="color:${c.ink};">${c.open ? "exp " + usd(c.exp) : "closed"}</span>
+          </div>
+        </div>
+        ${c.deals.map((d) => `
+          <article class="wcard ${d.late ? "late" : ""}">
+            <div class="wc-head">
+              <div class="wc-title">${d.name}</div>
+              <span class="grip" aria-hidden="true">⋮⋮</span>
+            </div>
+            <div class="wc-org">${d.org}</div>
+            <div class="wc-row">
+              <span class="wc-val">${usd(d.v)}</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted);">${d.p}%</span>
+            </div>
+            <div class="wc-bar"><span style="width:${d.p}%;background:${d.late ? "#EF476F" : c.dot};"></span></div>
+            <div class="wc-foot">
+              <span>${d.d}</span>
+              ${d.late ? `<span class="pill pill-rasp" style="font-size:9.5px;padding:1px 6px;">Late</span>` : ""}
+            </div>
+          </article>`).join("")}
+        <button type="button" class="track-add">+ Add deal</button>
+      </div>`).join("");
+
+    window.go = (v) => {
+      if (v !== "dashboard" && v !== "pipeline") return;
+      document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
+      document.getElementById("view-" + v).classList.add("active");
+      document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("active", b.dataset.v === v));
+    };
+    document.querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => go(b.dataset.v)));
+  </script>
+</body>
+</html>

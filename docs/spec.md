@@ -318,32 +318,31 @@ For the Dashboard funnel (New -> Won, 5 stages excluding Lost), the 3+1+1 bar se
 
 ## 7. Screen-by-Screen Design
 
-### App Shell
-- Floating rounded **left sidebar** (`228px` wide, inset on `#F0F4F5` canvas with `16px` margin, white rounded panel, no outline or edge border):
-  - Brand wordmark: `Accountable` (`Instrument Sans`, bold) + subtle `Instrument Serif` tagline (`Sales workspace`).
-  - Navigation items (active item uses solid `#073B4C` pill or soft Sea Green tint `#E0FBF3` with `#046C52` text and icon):
-    - Dashboard
-    - Organizations
-    - Contacts
-    - Deals
-    - Pipeline
-  - Bottom utility area: concise data note (e.g., `Local workspace` / USD indicator).
-- Main content area: generous padding (`24px–32px`), max-width comfortable on `1280px–1920px`, floating page header with title, concise subtitle, and primary action button (Sea Green `#06D6A0`, Midnight `#073B4C` text).
+### App Shell (Selected Direction: Top Pill Executive + Split Workbench Pipeline)
+Combined from `docs/mockups/mockup-2-command-rail.html` (navigation & Dashboard) and `docs/mockups/mockup-3-split-workbench.html` (Pipeline board), previewed together in [mockup-4-final-hybrid.html](mockups/mockup-4-final-hybrid.html).
 
-### 1. Dashboard (`/`)
-1. **Top KPI Strip** (4 equal rounded white cards):
-   - **Open Pipeline**: total value (`$X,XXX`), subtitle `{n} open deals`
-   - **Expected Revenue**: weighted value (`$X,XXX`), subtitle `Probability-adjusted`
-   - **Won (12 Months)**: revenue (`$X,XXX`), subtitle `{n} deals won`
-   - **Overdue Follow-ups**: count (`{n}`), Raspberry pill if `> 0`, subtitle `{m} upcoming in 14 days`
-2. **Charts Row** (2-column grid):
-   - **Won Revenue — Last 12 Months** (`Recharts` `LineChart`, Cerulean `#118AB2` stroke with crisp dots, formatted USD axis & hover tooltip)
-   - **Deals Won — Last 12 Months** (`Recharts` `BarChart`, Sea Green `#06D6A0` rounded-top bars, integer count axis & hover tooltip)
-3. **Middle Row** (asymmetrical 7/5 grid):
-   - **Sales Funnel** (visual of the pipeline): Horizontal rounded bar funnel for `New`, `Qualified`, `Proposal`, `Negotiation`, `Won` (excluding `Lost`). Each row shows stage label, deal count, proportional colored bar, and current total USD value. Clicking a stage links to `/deals?stage=...`.
-   - **Follow-ups**: Grouped into **Overdue** (strictly before today, Raspberry badge) and **Upcoming** (today through +14 days, Marigold badge). Each item has a checkbox/button to mark done immediately, owner badge (Contact or Deal), due date, description, and click-through link to the Contact or Deal detail page. Empty groups show a calm plain message (e.g., `No overdue follow-ups`).
-4. **Bottom Row**:
-   - **Recent Activity**: Latest 15 items (notes, calls, emails, automatic read-only stage changes) newest first, with type icon, description, linked Contact/Deal clickable pill, and relative/formatted timestamp.
+- **Floating top pill navigation bar** (no left sidebar, **no** top-edge border line, generous horizontal width so all 6 Pipeline columns fit comfortably at `1440px`):
+  - Left: compact Midnight `#073B4C` brand badge (3-color brand dot mark) + bold `Accountable` wordmark (`Instrument Sans`).
+  - Center: floating white pill container (`border-radius: 999px`, ambient shadow, no outline) holding the 5 section tabs (`Dashboard`, `Organizations`, `Contacts`, `Deals`, `Pipeline`). Active tab uses solid Midnight `#073B4C` fill with white text.
+  - Right: compact date/currency hint pill (optional) and primary Sea Green `#06D6A0` `+ Add deal` pill button (Midnight `#073B4C` text).
+- Main content area: centered max-width (`1520px`), `20px 28px 36px` padding on `#F0F4F5` canvas.
+
+### 1. Dashboard (`/`) — Mockup 2 Executive Layout
+1. **Editorial Header**:
+   - Quiet `Instrument Serif` italic kicker line (e.g., `Quiet clarity across every open deal`) above bold `Sales overview` title (`32px`, `Instrument Sans`), paired with a floating date/currency meta pill on the right (`Dec 29, 2026 · USD whole dollars`).
+2. **Hero Metric Row** (`1.45fr 1fr 1fr 1fr` grid):
+   - **Open Pipeline Value** (Signature Midnight `#073B4C` dark contrast focal card with Sea Mist `#CDD8DB` ink): `$X,XXX`, Sea Green pill showing `{n} deals`, footer showing `Expected revenue` in Sea Green (`$X,XXX`).
+   - **Won Revenue (12 mo)** (white card): `$X,XXX`, `{n} deals closed`, soft Sea Green pill.
+   - **Late Open Deals** (white card): count `{n}`, `Close date before today`, Raspberry `Late` pill when `> 0`.
+   - **Follow-ups Due** (white card): overdue count `{n}`, `Overdue right now`, soft Marigold pill showing `{m} upcoming`.
+3. **Pipeline Funnel Card** (full-width centered visual):
+   - Horizontal centered rounded bars for `New`, `Qualified`, `Proposal`, `Negotiation`, `Won` (excluding `Lost`), displaying USD value centered inside each bar, stage name + deal count aligned left, and `% of total` aligned right. Clicking any stage links to `/deals?stage=...`. Header displays total funnel USD and notes excluded `Lost` count/value.
+4. **Charts Row** (`1.3fr 1fr` grid):
+   - **Won Revenue — Last 12 Months** (`Recharts` `LineChart`, Cerulean `#118AB2` stroke with crisp dots, whole-USD axis & hover tooltip).
+   - **Deals Won — Last 12 Months** (`Recharts` `BarChart`, Sea Green `#06D6A0` rounded-top bars, integer count axis & hover tooltip).
+5. **Bottom Dual Panel** (`1fr 1fr` grid):
+   - **Follow-ups**: Undone tasks grouped clearly into Overdue (soft Raspberry tint, before today) and Upcoming (today through +14 days, neutral subtle fill). Each row has a circular mark-done button (updates counts immediately), description, owner/status subtitle, due date (`JetBrains Mono`), and click-through to the Contact or Deal.
+   - **Recent Activity**: Latest 15 items (notes, calls, emails, automatic read-only stage changes) newest first, each with a colored stage/type dot, description, linked Contact/Deal pill, timestamp, and read-only indicator on stage changes.
 
 ### 2. Organizations (`/organizations`) & Detail (`/organizations/:id`)
 - **Table columns**: Name (clickable -> detail), Industry, Website (safe external link), Contacts (count), Deals (count), Open Value (`$X,XXX`), Actions (Edit, Delete).
@@ -363,17 +362,18 @@ For the Dashboard funnel (New -> Won, 5 stages excluding Lost), the 3+1+1 bar se
 - **Delete dialog**: `"Deleting {name} will also delete {a} activity record(s) logged on this deal."`
 - **Detail page**: Deal summary card (stage pill, value, probability, expected revenue if open, close date + Late badge if applicable, org & main contact links, Edit/Delete), `+ Log activity` form, and **Timeline** (newest first, manual entries editable/deletable, `stage_change` entries read-only with distinct subtle icon/label).
 
-### 5. Pipeline (`/pipeline`)
-- **Board Header**: Title + open-only summary metrics (`Open Value: $X,XXX`, `Expected Revenue: $X,XXX`, `{n} open deals`) updating immediately on move/create/edit/delete.
-- **6 Columns** (horizontally scrollable container if viewport `< 1440px`, comfortable minimum column width `240px–260px`):
-  - Fixed order: `New`, `Qualified`, `Proposal`, `Negotiation`, `Won`, `Lost`.
-  - **Open columns** show: Stage pill + Deal count + Total value (`$X,XXX`) + Expected revenue (`$X,XXX`).
-  - **Closed columns (`Won`, `Lost`)** show: Stage pill + Deal count + Total value (`$X,XXX`) — **no** expected revenue line.
-  - Each column has a `+ Add deal` trigger that opens the Deal modal pre-filled with that stage (and default probability; today's date if `Won`/`Lost`).
-- **Deal Cards**:
-  - Draggable via `@dnd-kit` (drop anywhere in a column, including empty space, or above/below another card in the same or different column).
-  - Visual drag overlay tilted slightly with elevated shadow; clear drop indicator line in the target column.
-  - Shows: Deal name (clickable link to detail page — clicks must not accidentally start drag via pointer activation distance constraint), Organization name, Value (`$X,XXX`, JetBrains Mono), Probability (`XX%`), Close date, and `Late` Raspberry badge when open and `< today`.
+### 5. Pipeline (`/pipeline`) — Mockup 3 Recessed-Track Workbench
+- **Board Header Strip**: Clean rounded white bar (`#FFFFFF`, ambient shadow, no outline) displaying open-only summary metrics (`Open value: $X,XXX`, `Expected revenue: $X,XXX`, `Open deals: {n}`) plus Raspberry `{k} late deals` pill and `Open deals only` note — all updating immediately on move/create/edit/delete.
+- **6 Recessed Column Tracks** (fixed order: `New`, `Qualified`, `Proposal`, `Negotiation`, `Won`, `Lost`; all 6 fit side-by-side cleanly at `1440px` without a sidebar, horizontally scrollable below `1240px`):
+  - Track background: recessed `#E6EEF0` (`border-radius: 18px`, `padding: 10px`, no outline).
+  - Softly tinted rounded **Stage Header** inside each track (stage color dot + darkened accessible stage label + deal count):
+    - **Open columns** show total value (`$X,XXX`) and `exp $X,XXX`.
+    - **Closed columns (`Won`, `Lost`)** show total value (`$X,XXX`) and `closed` — **no** expected revenue line.
+  - Each track ends with a subtle `+ Add deal` button that opens the Deal modal pre-filled with that stage (and default probability; today's date if `Won`/`Lost`).
+- **Floating White Deal Cards**:
+  - Crisp `#FFFFFF` rounded cards (`border-radius: 13px`, ambient shadow, subtle `#FFF8FA` tint when late — no single-edge borders), draggable via `@dnd-kit` (drop anywhere in a track or above/below another card in the same or different track).
+  - Includes subtle drag grip affordance (`⋮⋮`), Deal name (clickable link to detail page — pointer activation distance prevents accidental drags on click), Organization name, Value (`$X,XXX` in `JetBrains Mono`), Probability (`XX%`), flat `4px` stage-colored progress bar (`#EF476F` when late), Close date, and Raspberry `Late` pill when open and `< today`.
+  - Visual drag overlay elevated with stronger shadow; clear drop indicator in the target track.
   - Optimistic UI update on drop, rolled back with an inline error notice if the API call fails.
 
 ---

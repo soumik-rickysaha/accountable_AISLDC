@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountable — Mockup 1: Floating Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F0F4F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6EEF0;
+      --bg-hover: #EDF2F4;
+      --ink: #073B4C;
+      --ink-muted: #436673;
+      --sea-green: #06D6A0;
+      --sea-green-soft: #E1FAF3;
+      --sea-green-text: #046C52;
+      --marigold: #FFC145;
+      --marigold-soft: #FFF5DC;
+      --marigold-text: #8A5A00;
+      --coral: #F78C6B;
+      --coral-soft: #FDECE6;
+      --coral-text: #A63D1F;
+      --cerulean: #118AB2;
+      --cerulean-soft: #E3F3F8;
+      --cerulean-text: #0C6583;
+      --raspberry: #EF476F;
+      --raspberry-soft: #FDE8EE;
+      --raspberry-text: #B8294B;
+      --slate: #5C7B87;
+      --slate-soft: #E9EFF1;
+      --shadow-card: 0 2px 12px rgba(7, 59, 76, 0.05);
+      --shadow-float: 0 8px 28px rgba(7, 59, 76, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .serif { font-family: var(--font-serif); }
+
+    .app {
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      min-height: 100vh;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    /* Floating Sidebar — no outline, no right border */
+    .sidebar {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100vh - 36px);
+      position: sticky;
+      top: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 24px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .brand-tag {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 0 12px 8px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .nav button:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+    .nav button.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .nav button.active .nav-badge {
+      background: var(--sea-green);
+      color: var(--ink);
+    }
+    .nav button svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-badge {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .sidebar-footer {
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .sf-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sea-green);
+    }
+    .sf-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 4px 2px;
+    }
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .page-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    .btn:hover { filter: brightness(0.97); }
+    .btn-primary {
+      background: var(--sea-green);
+      color: var(--ink);
+    }
+    .btn-subtle {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+    }
+    .btn svg { width: 16px; height: 16px; }
+
+    .view { display: none; flex-direction: column; gap: 20px; }
+    .view.active { display: flex; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+    .kpi-icon svg { width: 16px; height: 16px; }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .pill-sea { background: var(--sea-green-soft); color: var(--sea-green-text); }
+    .pill-marigold { background: var(--marigold-soft); color: var(--marigold-text); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral-text); }
+    .pill-cerulean { background: var(--cerulean-soft); color: var(--cerulean-text); }
+    .pill-raspberry { background: var(--raspberry); color: #FFFFFF; }
+    .pill-raspberry-soft { background: var(--raspberry-soft); color: var(--raspberry-text); }
+    .pill-slate { background: var(--slate-soft); color: var(--ink); }
+
+    /* Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .chart-wrap {
+      width: 100%;
+      height: 220px;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-page);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .legend-dot i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* Middle Grid: Funnel + Follow-ups */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 16px;
+    }
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 118px;
+      align-items: center;
+      gap: 14px;
+    }
+    .funnel-stage {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .funnel-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .funnel-track {
+      height: 30px;
+      background: var(--bg-page);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .funnel-fill {
+      height: 100%;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .funnel-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .funnel-note {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Follow-ups */
+    .fu-group { display: flex; flex-direction: column; gap: 8px; }
+    .fu-group + .fu-group { margin-top: 16px; }
+    .fu-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+    .fu-item {
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      transition: opacity 150ms ease, background 150ms ease;
+    }
+    .fu-item.overdue { background: var(--raspberry-soft); }
+    .fu-item.done { opacity: 0.45; }
+    .fu-item.done .fu-desc { text-decoration: line-through; }
+    .fu-check {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 0;
+      background: var(--bg-surface);
+      box-shadow: inset 0 0 0 1.5px rgba(7, 59, 76, 0.25);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .fu-check.checked {
+      background: var(--sea-green);
+      box-shadow: none;
+    }
+    .fu-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .fu-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fu-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .fu-item.overdue .fu-date { color: var(--raspberry-text); }
+    .fu-item:not(.overdue) .fu-date { color: var(--marigold-text); }
+
+    /* Recent Activity */
+    .activity-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .act-item {
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .act-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .act-icon svg { width: 15px; height: 15px; }
+    .act-body { min-width: 0; flex: 1; }
+    .act-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .act-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Pipeline View */
+    .pipeline-summary {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ps-metrics {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .ps-stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .ps-stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+    .col {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    @media (max-width: 1260px) {
+      .board {
+        grid-template-columns: repeat(6, minmax(210px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+    }
+    .col-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+    .col-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stage-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .col-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-page);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .col-totals {
+      background: var(--bg-page);
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .col-total-main {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .col-total-exp {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .deal-card {
+      background: var(--bg-page);
+      border-radius: 11px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: grab;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .deal-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(7, 59, 76, 0.08);
+    }
+    .deal-card.late {
+      background: var(--raspberry-soft);
+    }
+    .deal-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .deal-org {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .deal-money-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .deal-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .deal-prob {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+    }
+    .deal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+    }
+    .deal-date {
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .deal-card.late .deal-date {
+      color: var(--raspberry-text);
+      font-weight: 600;
+    }
+    .col-add {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .col-add:hover { background: var(--bg-page); color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid, .mid-grid, .activity-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="13" width="4" height="7" rx="1.5" fill="#06D6A0" />
+              <rect x="10" y="9" width="4" height="11" rx="1.5" fill="#FFC145" />
+              <rect x="16" y="4" width="4" height="16" rx="1.5" fill="#F78C6B" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Accountable</div>
+            <div class="brand-tag">Sales workspace</div>
+          </div>
+        </div>
+
+        <div class="nav-label">Workspace</div>
+        <nav class="nav" aria-label="Primary">
+          <button type="button" class="active" data-view-btn="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            Dashboard
+          </button>
+          <button type="button" data-view-btn="organizations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            Organizations
+            <span class="nav-badge">10</span>
+          </button>
+          <button type="button" data-view-btn="contacts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Contacts
+            <span class="nav-badge">25</span>
+          </button>
+          <button type="button" data-view-btn="deals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Deals
+            <span class="nav-badge">25</span>
+          </button>
+          <button type="button" data-view-btn="pipeline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+            Pipeline
+            <span class="nav-badge">14</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sf-title"><span class="sf-dot"></span>Local database</div>
+        <div class="sf-meta">Currency: USD (whole dollars)</div>
+        <div class="sf-meta mono" style="font-size:11px;margin-top:6px;">Mockup 1 · Floating Ledger</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD VIEW -->
+      <section class="view active" id="view-dashboard">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-sub">Sales overview as of December 29, 2026</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-subtle" onclick="switchView('pipeline')">Open pipeline</button>
+            <button type="button" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Add deal
+            </button>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Open pipeline</span>
+              <span class="kpi-icon" style="background:var(--cerulean-soft);color:var(--cerulean-text);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val">$426,000</div>
+            <div class="kpi-foot"><span class="pill pill-cerulean mono">14</span> open deals · 3 late</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Expected revenue</span>
+              <span class="kpi-icon" style="background:var(--marigold-soft);color:var(--marigold-text);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val">$195,500</div>
+            <div class="kpi-foot">Probability-adjusted open deals</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Won (last 12 months)</span>
+              <span class="kpi-icon" style="background:var(--sea-green-soft);color:var(--sea-green-text);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val">$278,000</div>
+            <div class="kpi-foot"><span class="pill pill-sea mono">8</span> deals won</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Overdue follow-ups</span>
+              <span class="kpi-icon" style="background:var(--raspberry-soft);color:var(--raspberry-text);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+              </span>
+            </div>
+            <div class="kpi-val" id="kpi-overdue">3</div>
+            <div class="kpi-foot"><span class="pill pill-raspberry">Action due</span> 4 upcoming in 14 days</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Won revenue</h2>
+                <p class="card-sub">Monthly closed-won total over the last 12 months</p>
+              </div>
+              <span class="legend-dot"><i style="background:var(--cerulean);"></i>USD won</span>
+            </div>
+            <div class="chart-wrap" id="line-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Deals won</h2>
+                <p class="card-sub">Count of won deals each month</p>
+              </div>
+              <span class="legend-dot"><i style="background:var(--sea-green);"></i>Deals closed</span>
+            </div>
+            <div class="chart-wrap" id="bar-chart"></div>
+          </div>
+        </div>
+
+        <div class="mid-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Sales funnel</h2>
+                <p class="card-sub">Current value sitting in each stage from New through Won (excludes Lost)</p>
+              </div>
+              <span class="pill pill-slate mono">$704,000 total</span>
+            </div>
+            <div class="funnel-list" id="funnel-list"></div>
+            <div class="funnel-note">
+              <span>Excluded from funnel: Lost stage</span>
+              <span class="mono" style="font-weight:600;color:var(--raspberry-text);">3 deals · $81,500</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Follow-ups</h2>
+                <p class="card-sub">Mark tasks done here or click to open the record</p>
+              </div>
+            </div>
+            <div class="fu-group">
+              <div class="fu-heading">
+                <span>Overdue (before today)</span>
+                <span class="pill pill-raspberry mono" id="badge-overdue">3</span>
+              </div>
+              <div id="fu-overdue"></div>
+            </div>
+            <div class="fu-group">
+              <div class="fu-heading">
+                <span>Upcoming (today to Jan 12)</span>
+                <span class="pill pill-marigold mono">4</span>
+              </div>
+              <div id="fu-upcoming"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Recent activity</h2>
+              <p class="card-sub">Notes, calls, emails, and automatic read-only stage changes</p>
+            </div>
+            <span class="pill pill-slate">Latest 6 shown</span>
+          </div>
+          <div class="activity-list" id="activity-list"></div>
+        </div>
+      </section>
+
+      <!-- PIPELINE VIEW -->
+      <section class="view" id="view-pipeline">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Pipeline</h1>
+            <p class="page-sub">Drag cards between stages or reorder inside any column</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-subtle" onclick="switchView('dashboard')">Back to dashboard</button>
+            <button type="button" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Add deal
+            </button>
+          </div>
+        </header>
+
+        <div class="pipeline-summary">
+          <div class="ps-metrics">
+            <div>
+              <div class="ps-stat-label">Open value</div>
+              <div class="ps-stat-val">$426,000</div>
+            </div>
+            <div>
+              <div class="ps-stat-label">Expected revenue</div>
+              <div class="ps-stat-val" style="color:var(--sea-green-text);">$195,500</div>
+            </div>
+            <div>
+              <div class="ps-stat-label">Open deals</div>
+              <div class="ps-stat-val">14</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="pill pill-raspberry">3 late deals</span>
+            <span class="pill pill-slate">Open deals only in header totals</span>
+          </div>
+        </div>
+
+        <div class="board" id="pipeline-board"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const WON_REV = [0, 19000, 0, 41000, 33500, 0, 52000, 21000, 0, 44000, 29500, 38000];
+    const WON_CNT = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1];
+
+    const FUNNEL = [
+      { stage: "New", count: 4, value: 64000, color: "#118AB2", text: "#FFFFFF" },
+      { stage: "Qualified", count: 4, value: 106000, color: "#FFC145", text: "#073B4C" },
+      { stage: "Proposal", count: 3, value: 122000, color: "#F78C6B", text: "#073B4C" },
+      { stage: "Negotiation", count: 3, value: 134000, color: "#5C7B87", text: "#FFFFFF" },
+      { stage: "Won", count: 8, value: 278000, color: "#06D6A0", text: "#073B4C" }
+    ];
+
+    const FOLLOW_UPS = {
+      overdue: [
+        { id: 1, desc: "Send revised pricing tier sheet", target: "Deal · Enterprise Licensing Expansion", date: "Dec 22" },
+        { id: 2, desc: "Call procurement lead on timeline", target: "Deal · Solar Grid Telemetry", date: "Dec 24" },
+        { id: 3, desc: "Confirm pilot group size", target: "Contact · Hannah Cho", date: "Dec 27" }
+      ],
+      upcoming: [
+        { id: 4, desc: "Review security questionnaire", target: "Deal · Multi-Site Billing Upgrade", date: "Today" },
+        { id: 5, desc: "Email annual renewal summary", target: "Contact · David Okafor", date: "Jan 02" },
+        { id: 6, desc: "Walk through API sandbox", target: "Deal · Treasury Reporting Platform", date: "Jan 05" },
+        { id: 7, desc: "Check in after board meeting", target: "Contact · Elena Alvarez", date: "Jan 09" }
+      ]
+    };
+
+    const ACTIVITIES = [
+      { type: "stage", text: "Moved from Proposal to Negotiation", meta: "Enterprise Licensing Expansion · Northwind Freight · 2h ago", badge: "Read-only", bg: "#E9EFF1", fg: "#073B4C" },
+      { type: "call", text: "Reviewed rollout dates with IT director", meta: "Multi-Site Billing Upgrade · Meridian Health · 5h ago", badge: "Call", bg: "#E3F3F8", fg: "#0C6583" },
+      { type: "email", text: "Sent updated SOC 2 documentation", meta: "Treasury Reporting Platform · Crestline FinTech · Yesterday", badge: "Email", bg: "#FFF5DC", fg: "#8A5A00" },
+      { type: "note", text: "Budget confirmed for Q1 hardware refresh", meta: "POS Hardware Refresh · Harborview Retail · Dec 27", badge: "Note", bg: "#E1FAF3", fg: "#046C52" },
+      { type: "stage", text: "Moved from Negotiation to Won", meta: "Dispatch Core License · Cobalt Logistics · Dec 14", badge: "Read-only", bg: "#E9EFF1", fg: "#073B4C" },
+      { type: "call", text: "Discovery call covering depot sensors", meta: "Fleet Sensor Rollout · Northwind Freight · Dec 12", badge: "Call", bg: "#E3F3F8", fg: "#0C6583" }
+    ];
+
+    const PIPELINE = [
+      {
+        stage: "New", color: "#118AB2", text: "#FFFFFF", open: true, total: 64000, exp: 6400,
+        deals: [
+          { name: "Fleet Sensor Rollout", org: "Northwind Freight", value: 18000, prob: 10, date: "Feb 15, 2027", late: false },
+          { name: "Annual Compliance Audit", org: "Meridian Health", value: 12500, prob: 10, date: "Mar 01, 2027", late: false },
+          { name: "POS Hardware Refresh", org: "Harborview Retail", value: 24000, prob: 10, date: "Dec 18, 2026", late: true },
+          { name: "ERP Discovery Workshop", org: "Granite Builders", value: 9500, prob: 10, date: "Jan 28, 2027", late: false }
+        ]
+      },
+      {
+        stage: "Qualified", color: "#FFC145", text: "#073B4C", open: true, total: 106000, exp: 26500,
+        deals: [
+          { name: "Warehouse Automation Phase 2", org: "Cobalt Logistics", value: 42000, prob: 25, date: "Feb 20, 2027", late: false },
+          { name: "Clinic Scheduling Suite", org: "Alder Medical", value: 19000, prob: 25, date: "Jan 19, 2027", late: false },
+          { name: "Solar Grid Telemetry", org: "Sunbelt Energy", value: 31000, prob: 25, date: "Dec 10, 2026", late: true },
+          { name: "Campus Access Renewal", org: "Brookfield Academy", value: 14000, prob: 25, date: "Mar 12, 2027", late: false }
+        ]
+      },
+      {
+        stage: "Proposal", color: "#F78C6B", text: "#073B4C", open: true, total: 122000, exp: 61000,
+        deals: [
+          { name: "Treasury Reporting Platform", org: "Crestline FinTech", value: 58000, prob: 50, date: "Jan 22, 2027", late: false },
+          { name: "Hotel Booking Consolidation", org: "Bayview Hospitality", value: 28000, prob: 50, date: "Dec 21, 2026", late: true },
+          { name: "Regional Supply Portal", org: "Redstone Manufacturing", value: 36000, prob: 50, date: "Feb 05, 2027", late: false }
+        ]
+      },
+      {
+        stage: "Negotiation", color: "#5C7B87", text: "#FFFFFF", open: true, total: 134000, exp: 101600,
+        deals: [
+          { name: "Enterprise Licensing", org: "Northwind Freight", value: 64000, prob: 75, date: "Dec 29, 2026", late: false },
+          { name: "Multi-Site Billing Upgrade", org: "Meridian Health", value: 48000, prob: 75, date: "Jan 10, 2027", late: false },
+          { name: "Ad Yield Analytics", org: "Signal Media", value: 22000, prob: 80, date: "Jan 15, 2027", late: false }
+        ]
+      },
+      {
+        stage: "Won", color: "#06D6A0", text: "#073B4C", open: false, total: 278000,
+        deals: [
+          { name: "Dispatch Core License", org: "Cobalt Logistics", value: 38000, prob: 100, date: "Dec 14, 2026", late: false },
+          { name: "Patient Intake Portal", org: "Alder Medical", value: 29500, prob: 100, date: "Nov 18, 2026", late: false },
+          { name: "Inventory Sync Rollout", org: "Redstone Manufacturing", value: 44000, prob: 100, date: "Oct 09, 2026", late: false },
+          { name: "Energy Meter Cloud", org: "Sunbelt Energy", value: 52000, prob: 100, date: "Jul 15, 2026", late: false }
+        ]
+      },
+      {
+        stage: "Lost", color: "#EF476F", text: "#FFFFFF", open: false, total: 81500,
+        deals: [
+          { name: "Legacy ERP Replacement", org: "Redstone Manufacturing", value: 54000, prob: 0, date: "Nov 04, 2026", late: false },
+          { name: "Campus Wi-Fi Audit", org: "Brookfield Academy", value: 15500, prob: 0, date: "Sep 12, 2026", late: false },
+          { name: "Regional Print Tracker", org: "Signal Media", value: 12000, prob: 0, date: "Jun 20, 2026", late: false }
+        ]
+      }
+    ];
+
+    const fmtUSD = (n) => "$" + n.toLocaleString("en-US");
+
+    function renderLineChart() {
+      const w = 520, h = 210, padL = 52, padR = 16, padT = 16, padB = 30;
+      const maxY = 60000;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const x = (i) => padL + (i / (MONTHS.length - 1)) * plotW;
+      const y = (v) => padT + plotH - (v / maxY) * plotH;
+
+      let grid = "";
+      [0, 20000, 40000, 60000].forEach((tick) => {
+        const yy = y(tick);
+        grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#436673">${tick === 0 ? "$0" : "$" + tick/1000 + "k"}</text>`;
+      });
+
+      const pts = WON_REV.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      let labels = MONTHS.map((m, i) => `<text x="${x(i)}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${m}</text>`).join("");
+      let dots = WON_REV.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${v > 0 ? 4.5 : 3}" fill="${v > 0 ? "#118AB2" : "#CDD8DB"}" stroke="#FFFFFF" stroke-width="2" />`).join("");
+
+      document.getElementById("line-chart").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly won revenue line chart">
+          ${grid}
+          <polyline fill="none" stroke="#118AB2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />
+          ${dots}
+          ${labels}
+        </svg>`;
+    }
+
+    function renderBarChart() {
+      const w = 520, h = 210, padL = 34, padR = 14, padT = 16, padB = 30;
+      const maxY = 2;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const slot = plotW / MONTHS.length;
+      const barW = slot * 0.56;
+
+      let grid = "";
+      [0, 1, 2].forEach((tick) => {
+        const yy = padT + plotH - (tick / maxY) * plotH;
+        grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="#E6EEF0" stroke-width="1" />`;
+        grid += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#436673">${tick}</text>`;
+      });
+
+      let bars = "", labels = "";
+      WON_CNT.forEach((c, i) => {
+        const bx = padL + i * slot + (slot - barW) / 2;
+        const bh = (c / maxY) * plotH;
+        const by = padT + plotH - bh;
+        if (c > 0) {
+          bars += `<rect x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="6" fill="#06D6A0" />`;
+          bars += `<text x="${bx + barW/2}" y="${by - 7}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#046C52">${c}</text>`;
+        } else {
+          bars += `<rect x="${bx}" y="${padT + plotH - 4}" width="${barW}" height="4" rx="2" fill="#E6EEF0" />`;
+        }
+        labels += `<text x="${bx + barW/2}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#436673">${MONTHS[i]}</text>`;
+      });
+
+      document.getElementById("bar-chart").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly deals won bar chart">
+          ${grid}
+          ${bars}
+          ${labels}
+        </svg>`;
+    }
+
+    function renderFunnel() {
+      const maxVal = Math.max(...FUNNEL.map((f) => f.value));
+      document.getElementById("funnel-list").innerHTML = FUNNEL.map((f) => {
+        const pct = Math.max(16, Math.round((f.value / maxVal) * 100));
+        return `
+          <div class="funnel-row">
+            <div>
+              <div class="funnel-stage">${f.stage}</div>
+              <div class="funnel-count mono">${f.count} deals</div>
+            </div>
+            <div class="funnel-track">
+              <div class="funnel-fill" style="width:${pct}%;background:${f.color};color:${f.text};">${Math.round((f.value / 704000) * 100)}%</div>
+            </div>
+            <div class="funnel-val">${fmtUSD(f.value)}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderFollowUps() {
+      const makeItem = (item, overdue) => `
+        <div class="fu-item ${overdue ? "overdue" : ""}" id="fu-${item.id}">
+          <button type="button" class="fu-check" aria-label="Mark done" onclick="toggleDone(${item.id}, ${overdue})"></button>
+          <div>
+            <div class="fu-desc">${item.desc}</div>
+            <div class="fu-meta">${item.target}</div>
+          </div>
+          <div class="fu-date">${item.date}</div>
+        </div>`;
+      document.getElementById("fu-overdue").innerHTML = FOLLOW_UPS.overdue.map((x) => makeItem(x, true)).join("");
+      document.getElementById("fu-upcoming").innerHTML = FOLLOW_UPS.upcoming.map((x) => makeItem(x, false)).join("");
+    }
+
+    window.toggleDone = (id, overdue) => {
+      const el = document.getElementById("fu-" + id);
+      const btn = el.querySelector(".fu-check");
+      const done = el.classList.toggle("done");
+      btn.classList.toggle("checked", done);
+      btn.innerHTML = done ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#073B4C" stroke-width="3.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>` : "";
+      if (overdue) {
+        const remaining = document.querySelectorAll("#fu-overdue .fu-item:not(.done)").length;
+        document.getElementById("kpi-overdue").textContent = remaining;
+        document.getElementById("badge-overdue").textContent = remaining;
+      }
+    };
+
+    function iconSvg(type) {
+      if (type === "call") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+      if (type === "email") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+      if (type === "stage") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`;
+    }
+
+    function renderActivities() {
+      document.getElementById("activity-list").innerHTML = ACTIVITIES.map((a) => `
+        <div class="act-item">
+          <div class="act-icon" style="background:${a.bg};color:${a.fg};">${iconSvg(a.type)}</div>
+          <div class="act-body">
+            <div class="act-text">${a.text}</div>
+            <div class="act-meta">
+              <span>${a.meta}</span>
+              <span class="pill" style="background:${a.bg};color:${a.fg};padding:1px 7px;font-size:10.5px;">${a.badge}</span>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderPipeline() {
+      document.getElementById("pipeline-board").innerHTML = PIPELINE.map((col) => `
+        <div class="col">
+          <div class="col-head">
+            <div class="col-title-row">
+              <span class="stage-chip" style="background:${col.color};color:${col.text};">${col.stage}</span>
+              <span class="col-count">${col.stage === "Won" ? 8 : col.deals.length}</span>
+            </div>
+            <div class="col-totals">
+              <span class="col-total-main">${fmtUSD(col.total)}</span>
+              ${col.open ? `<span class="col-total-exp">exp ${fmtUSD(col.exp)}</span>` : `<span class="col-total-exp">closed</span>`}
+            </div>
+          </div>
+          ${col.deals.map((d) => `
+            <article class="deal-card ${d.late ? "late" : ""}">
+              <div class="deal-name">${d.name}</div>
+              <div class="deal-org">${d.org}</div>
+              <div class="deal-money-row">
+                <span class="deal-val">${fmtUSD(d.value)}</span>
+                <span class="deal-prob">${d.prob}%</span>
+              </div>
+              <div class="deal-foot">
+                <span class="deal-date">${d.date.replace(", 2026", "").replace(", 2027", "")}</span>
+                ${d.late ? `<span class="pill pill-raspberry" style="font-size:9.5px;padding:2px 6px;">Late</span>` : ""}
+              </div>
+            </article>`).join("")}
+          ${col.stage === "Won" ? `<div style="text-align:center;font-size:11.5px;color:var(--ink-muted);padding:2px 0;">Showing 4 of 8 won deals</div>` : ""}
+          <button type="button" class="col-add">+ Add deal</button>
+        </div>`).join("");
+    }
+
+    window.switchView = (name) => {
+      if (name !== "dashboard" && name !== "pipeline") return;
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll("[data-view-btn]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.viewBtn === name);
+      });
+    };
+
+    document.querySelectorAll("[data-view-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.viewBtn));
+    });
+
+    renderLineChart();
+    renderBarChart();
+    renderFunnel();
+    renderFollowUps();
+    renderActivities();
+    renderPipeline();
+  </script>
+</body>
+</html>
