@@ -2,3 +2,4 @@
 - Installed Anthropic's `frontend-design` skill locally in `.agents/skills/frontend-design/` (recorded in `skills-lock.json`).
 - Pointed the `origin` git remote (fetch and push) to `https://github.com/soumik-rickysaha/accountable_AISLDC.git`.
 - Clarified ambiguous requirements and updated `docs/intent.md` (deletion behavior, stage probabilities & Won/Lost close dates, 6-column Pipeline totals, record links & shared Deal/Contact activities, read-only stage-change entries, late deal & USD rules, table/dashboard interactions, dashboard windows/funnel, and relative sample data).
+- Wrote `docs/spec.md` with MVP requirements, SQLAlchemy Core schema, REST API contract, brand-aligned UI design (using `.agents/skills/brand/SKILL.md`), testing plan, and 14 documented issues/ambiguities with recommended defaults.
